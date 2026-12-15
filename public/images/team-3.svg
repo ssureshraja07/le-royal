@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#163C2F" />
+      <stop offset="100%" stop-color="#0A2018" />
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#g3)" />
+  <circle cx="120" cy="120" r="102" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="2" />
+  <path d="M92 74L104 58L120 71L136 58L148 74L142 82H98L92 74Z" fill="#D4AF37" fill-opacity="0.9" />
+  <text x="120" y="142" text-anchor="middle" fill="#D4AF37" font-family="Georgia, serif" font-size="60" font-weight="700" letter-spacing="4">KV</text>
+</svg>
