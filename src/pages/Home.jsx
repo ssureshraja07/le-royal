@@ -5,12 +5,15 @@ import BookingBar from '../components/BookingBar';
 import { properties } from '../data/properties';
 import { experiences, instagramFeed, offers, site, telLink, waLink } from '../data/site';
 
+import welcome from "../images/chennai/IMG (6).jpg";
+import home from "../images/home.png"
+
 export default function Home() {
   return (
     <>
       <section className="relative min-h-[540px] h-[76vh] max-h-[760px] flex items-center">
-        <Img
-          name="la-feliz-hero.jpg"
+        <img
+          src={home}
           alt="Le Royal Hospitality hill-station palace resort at golden hour"
           className="absolute inset-0 w-full h-full"
           priority
@@ -73,8 +76,8 @@ export default function Home() {
           </Link>
         </div>
         <div className="relative">
-          <Img
-            name="home-intro.jpg"
+          <img
+            src={welcome}
             alt="Teakwood colonnade veranda lounge at Le Royal Hospitality"
             className="w-full h-[380px] sm:h-[440px] rounded-md shadow-xl"
           />
@@ -96,10 +99,10 @@ export default function Home() {
             {properties.map((p) => (
               <article key={p.slug} className="royal-card overflow-hidden flex flex-col">
                 <Link to={`/destinations/${p.slug}`} className="group block relative overflow-hidden">
-                  <Img
-                    name={p.card}
+                  <img
+                    src={p.card}
                     alt={`${p.name} in ${p.place}`}
-                    className="w-full h-64 transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute top-3 left-3 bg-brand/90 text-gold text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-gold/30">
                     {p.place}
@@ -140,7 +143,7 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-8">
           {offers.map((o) => (
             <article key={o.title} className="royal-card overflow-hidden flex flex-col">
-              <Img name={o.img} alt={o.alt} className="w-full h-56" />
+              <img src={o.img} alt={o.alt} className="w-full h-56" />
               <div className="p-6 flex-1 flex flex-col">
                 <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
                   {o.badge}

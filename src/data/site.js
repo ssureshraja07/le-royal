@@ -11,6 +11,10 @@ export const site = {
   hours: 'Reservations Desk: Daily, 7:00 AM – 10:30 PM IST',
 };
 
+import offer1 from "../images/weekend.png"
+import offer2 from "../images/honeymoon.png"
+import offer3 from "../images/food.png"
+
 export const waLink = (text = 'Hello, I would like to know more about Le Royal Hospitality.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -22,7 +26,7 @@ export const offers = [
     badge: '2 Nights · Breakfast Included',
     highlight: 'Complimentary guided estate walk & late check-out',
     text: 'Unwind amidst misty coffee estates with two serene nights, South Indian & continental breakfast, and a morning plantation walk.',
-    img: 'offer-1.jpg',
+    img: offer1,
     alt: 'Breakfast table on a heritage resort terrace overlooking misty green hills',
   },
   {
@@ -30,7 +34,7 @@ export const offers = [
     badge: 'Honeymoon & Anniversary',
     highlight: 'Veranda high-tea, floral turndown & private courtyard seating',
     text: 'Celebrate quiet moments together with heritage veranda dining, curated suite decor, and sunrise balcony coffee service.',
-    img: 'veranda-lounge.jpg',
+    img: offer2,
     alt: 'Intimate heritage veranda lounge with warm brass lanterns and rattan seating',
   },
   {
@@ -38,7 +42,7 @@ export const offers = [
     badge: 'Stay for 4 · Meals & Guided Tour',
     highlight: 'Interconnecting suites, filter coffee rituals & local excursions',
     text: 'Designed for effortless multi-generational holidays with spacious suites, wholesome regional dining, and curated local sightseeing.',
-    img: 'offer-coffee.jpg',
+    img: offer3,
     alt: 'Artisanal brass davara filter coffee, pastries, and fresh tropical fruit spread',
   },
 ];

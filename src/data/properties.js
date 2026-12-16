@@ -20,6 +20,17 @@ const common = {
   ],
 };
 
+import rooms1 from "../images/chennai/IMG (1).png";
+import rooms2 from "../images/chennai/IMG (2).jpeg";
+import rooms3 from "../images/chennai/IMG (8).jpg";
+import standard_room from "../images/ntr/standardroom/st1.jpg";
+import family_room from "../images/ntr/familyroom/ntr1.jpg";
+import villa from "../images/chennai/IMG (8).jpg";
+import confresncehall from "../images/chennai/IMG (8).jpg";
+import delux from "../images/chennai/IMG (1).png";
+
+
+
 export const properties = [
   {
     slug: 'la-feliz-palacio',
@@ -27,8 +38,8 @@ export const properties = [
     place: 'Yercaud',
     region: 'Shevaroy Hills, Tamil Nadu',
     status: 'Now Welcoming Guests',
-    hero: 'la-feliz-hero.jpg',
-    card: 'la-feliz-facade.jpg',
+    hero: rooms1,
+    card: rooms1,
     tagline: 'A heritage hill-station palace nestled among fragrant coffee estates.',
     overview:
       'Perched amidst the cool mist and silver oak canopies of Yercaud, La Feliz Palacio blends colonial-era veranda charm with warm Tamil hospitality. Wake to estate songbirds, dine on freshly roasted Shevaroy coffee and regional classics, and retreat to quiet luxury overlooking verdant valleys.',
@@ -94,8 +105,8 @@ export const properties = [
     place: 'Kolli Hills',
     region: 'Eastern Ghats, Tamil Nadu',
     status: 'Now Welcoming Guests',
-    hero: 'exp-sunrise.jpg',
-    card: 'exp-waterfall.jpg',
+    hero: rooms2,
+    card: rooms2,
     tagline: 'A serene stone-and-timber sanctuary in the untouched Kolli Hills.',
     overview:
       'Set along quiet mountain ridges reached via the iconic 70 hairpin bends, NTR Heritage Resort celebrates traditional South Indian craftsmanship. Built with natural stone, carved timber, and breathing courtyards, the resort offers restorative stillness close to waterfalls, herbal forests, and ancient shrines.',
@@ -103,28 +114,44 @@ export const properties = [
     phone: '+91 98400 72192',
     rooms: [
       {
-        name: 'Heritage Stone Room',
+        name: 'Standed Rooms',
         size: '360 sq. ft.',
         occupancy: '2 Adults',
         price: '₹5,900 / night',
         desc: 'Earthy natural stone textures paired with warm brass lamps and garden steps.',
-        img: 'home-intro.jpg',
+        img: standard_room,
       },
       {
-        name: 'Deluxe Forest Cottage',
+        name: 'Family Rooms',
         size: '460 sq. ft.',
         occupancy: '2 Adults + 1 Child',
         price: '₹7,800 / night',
         desc: 'Timber-roofed sanctuary surrounded by cool mountain breezes and palms.',
-        img: 'garden-courtyard.jpg',
+        img: family_room,
       },
       {
-        name: 'Royal Ridge Suite',
+        name: 'Premium Villa',
         size: '640 sq. ft.',
         occupancy: '4 Guests',
         price: '₹11,200 / night',
         desc: 'Elevated ridge-view suite with private dining terrace and bespoke service.',
-        img: 'offer-1.jpg',
+        img: villa,
+      },
+      {
+        name: 'Confrence Hall',
+        size: '1000 sq. ft.',
+        occupancy: '20+ Guests',
+        price: '₹13,500',
+        desc: 'Elevated ridge-view suite with private dining terrace and bespoke service.',
+        img: confresncehall,
+      },
+      {
+        name: 'Tulip Delux Double',
+        size: '1000 sq. ft.',
+        occupancy: '20+ Guests',
+        price: '₹13,500',
+        desc: 'Elevated ridge-view suite with private dining terrace and bespoke service.',
+        img: delux,
       },
     ],
     gallery: [
@@ -161,8 +188,8 @@ export const properties = [
     place: 'Chennai',
     region: 'Coastal Capital, Tamil Nadu',
     status: 'Opening Soon · Pre-Opening Enquiries',
-    hero: 'home-intro.jpg',
-    card: 'garden-courtyard.jpg',
+    hero: rooms3,
+    card: rooms3,
     tagline: 'Our contemporary urban sanctuary in the cultural heart of Chennai.',
     overview:
       'Designed for discerning business travelers and city explorers alike, Le Royal Chennai brings tranquil courtyard hospitality to the vibrant capital of Tamil Nadu. Expect calm architectural verandas, a sunlit garden courtyard, elevated Tamil coastal dining, and seamless access to Marina Beach and historic Mylapore.',

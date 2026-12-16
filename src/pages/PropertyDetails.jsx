@@ -6,6 +6,15 @@ import BookingBar from '../components/BookingBar';
 import { properties } from '../data/properties';
 import { site, telLink, waLink } from '../data/site';
 
+// Imported image (path) -> <img>. Plain file name like 'exp-stream.jpg' -> old <Img>.
+function Photo({ src, alt, className }) {
+  if (!src) return null;
+  if (src.includes('/')) {
+    return <img src={src} alt={alt} className={`object-cover ${className}`} />;
+  }
+  return <Img name={src} alt={alt} className={className} />;
+}
+
 function CheckList({ items }) {
   return (
     <ul className="grid sm:grid-cols-2 md:grid-cols-3 gap-3.5">
@@ -45,11 +54,10 @@ export default function PropertyDetails() {
   return (
     <>
       <section className="relative h-[58vh] min-h-[380px] flex items-center justify-center">
-        <Img
-          name={p.hero}
+        <Photo
+          src={p.hero}
           alt={`${p.name} in ${p.place}`}
           className="absolute inset-0 w-full h-full"
-          priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/85 via-brand/55 to-brand-dark/40" />
         <div className="relative z-10 text-center text-white px-4 pb-8 max-w-3xl">
@@ -98,7 +106,7 @@ export default function PropertyDetails() {
           <div className="grid md:grid-cols-3 gap-8">
             {p.rooms.map((r) => (
               <article key={r.name} className="royal-card overflow-hidden flex flex-col">
-                <Img name={r.img} alt={`${r.name} at ${p.name}`} className="w-full h-56" />
+                <Photo src={r.img} alt={`${r.name} at ${p.name}`} className="w-full h-56" />
                 <div className="p-6 flex-1 flex flex-col">
                   <div className="flex items-baseline justify-between gap-2">
                     <h3 className="text-2xl font-semibold">{r.name}</h3>
@@ -142,7 +150,7 @@ export default function PropertyDetails() {
           title="Photo Gallery"
           sub="Select any photograph to view it in detail."
         />
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {p.gallery.map((g, idx) => (
             <button
               key={`${g.img}-${idx}`}
@@ -151,10 +159,10 @@ export default function PropertyDetails() {
               aria-label={`View photo: ${g.caption}`}
               className="group relative rounded overflow-hidden shadow-md text-left cursor-pointer"
             >
-              <Img
-                name={g.img}
+              <Photo
+                src={g.img}
                 alt={g.caption}
-                className="w-full h-52 sm:h-64 transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-40 sm:h-48 transition-transform duration-500 group-hover:scale-105"
               />
               <span className="absolute inset-x-0 bottom-0 bg-brand-dark/80 text-white text-xs px-3 py-2 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                 {g.caption}
@@ -175,21 +183,16 @@ export default function PropertyDetails() {
       >
         {selectedPhoto && (
           <div>
-            <Img
-              name={selectedPhoto.img}
+            <Photo
+              src={selectedPhoto.img}
               alt={selectedPhoto.caption}
-              className="w-full max-h-[75vh] object-contain bg-black"
-              priority
+              className="w-full max-h-[75vh] !object-contain bg-black"
             />
             <div className="flex items-center justify-between gap-4 px-5 py-4">
               <p id="gallery-dialog-caption" className="text-sm text-white/90">
                 {selectedPhoto.caption}
               </p>
-              <button
-                type="button"
-                onClick={closeModal}
-                className="btn !py-2 !px-4 shrink-0"
-              >
+              <button type="button" onClick={closeModal} className="btn !py-2 !px-4 shrink-0">
                 Close
               </button>
             </div>
@@ -211,7 +214,7 @@ export default function PropertyDetails() {
                 key={exp.title}
                 className="bg-brand-dark rounded-md overflow-hidden border border-gold/25 shadow-lg"
               >
-                <Img name={exp.img} alt={exp.title} className="w-full h-48" />
+                <Photo src={exp.img} alt={exp.title} className="w-full h-48" />
                 <div className="p-5">
                   <h3 className="!text-gold text-xl font-semibold">{exp.title}</h3>
                   <p className="text-sm text-white/80 mt-2 leading-relaxed">{exp.detail}</p>

@@ -16,11 +16,10 @@ export default function Destinations() {
         {properties.map((p) => (
           <article key={p.slug} className="royal-card overflow-hidden flex flex-col">
             <Link to={`/destinations/${p.slug}`} className="group block relative overflow-hidden">
-              <Img
-                name={p.card}
+              <img
+                src={p.card}
                 alt={`${p.name} in ${p.place}`}
-                className="w-full h-64 transition-transform duration-500 group-hover:scale-105"
-                priority
+                className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <span className="absolute top-3 left-3 bg-brand/90 text-gold text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-gold/30">
                 {p.place}

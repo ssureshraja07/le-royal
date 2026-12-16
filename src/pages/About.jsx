@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import Img from '../components/Img';
 import SectionTitle from '../components/SectionTitle';
 
+import about from "../images/about.png"
+
 const team = [
   {
     name: 'Raghavendra Natarajan',
@@ -73,8 +75,8 @@ export default function About() {
   return (
     <>
       <section className="relative h-72 sm:h-80 flex items-center justify-center">
-        <Img
-          name="la-feliz-hero.jpg"
+        <img
+          src={about}
           alt="Heritage facade of La Feliz Palacio in Yercaud"
           className="absolute inset-0 w-full h-full"
           priority

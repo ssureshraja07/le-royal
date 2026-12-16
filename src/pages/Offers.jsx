@@ -16,7 +16,7 @@ export default function Offers() {
       <div className="grid md:grid-cols-3 gap-8">
         {offers.map((o) => (
           <article key={o.title} className="royal-card overflow-hidden flex flex-col">
-            <Img name={o.img} alt={o.alt} className="w-full h-60" priority />
+            <img src={o.img} alt={o.alt} className="w-full h-60" priority />
             <div className="p-6 flex-1 flex flex-col">
               <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
                 {o.badge}
