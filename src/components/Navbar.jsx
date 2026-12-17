@@ -3,6 +3,8 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import Img from './Img';
 import { site } from '../data/site';
 
+import logo from "../images/logo.png";
+
 const links = [
   ['Home', '/'],
   ['About Us', '/about'],
@@ -10,6 +12,8 @@ const links = [
   ['Offers', '/offers'],
   ['Contact Us', '/contact'],
 ];
+
+
 
 export default function Navbar() {
   const { pathname } = useLocation();
@@ -26,18 +30,17 @@ export default function Navbar() {
   }, [open]);
 
   const cls = ({ isActive }) =>
-    `nav-link relative py-1.5 text-sm font-medium tracking-wide transition-colors hover:text-gold ${
-      isActive
-        ? 'text-gold after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-gold'
-        : 'text-white/95'
+    `nav-link relative py-1.5 text-sm font-medium tracking-wide transition-colors hover:text-gold ${isActive
+      ? 'text-gold after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-gold'
+      : 'text-white/95'
     }`;
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 bg-brand/95 backdrop-blur-md border-b border-gold/20 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-3 shrink-0">
-          <Img
-            name="logo.svg"
+          <img
+            src={logo}
             alt="Le Royal Hospitality crest"
             className="h-11 w-11 rounded-full ring-1 ring-gold/60 bg-brand-dark"
             priority
@@ -101,10 +104,9 @@ export default function Navbar() {
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `py-2.5 px-3 rounded text-base font-medium transition-colors ${
-                  isActive
-                    ? 'bg-brand text-gold border-l-2 border-gold'
-                    : 'text-white hover:bg-brand/60'
+                `py-2.5 px-3 rounded text-base font-medium transition-colors ${isActive
+                  ? 'bg-brand text-gold border-l-2 border-gold'
+                  : 'text-white hover:bg-brand/60'
                 }`
               }
             >
