@@ -21,7 +21,7 @@ export default function Home() {
         />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 pb-10">
-          <div className="max-w-xl bg-white/92 backdrop-blur-md p-6 sm:p-8 rounded-md shadow-2xl border border-cream">
+          <div className="max-w-xl bg-white/92 backdrop-blur-md p-7 sm:p-10 rounded-3xl sm:rounded-[2.5rem] shadow-2xl border border-cream">
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-brand-light mb-3">
               Le Royal Hospitality · Tamil Nadu
             </p>
