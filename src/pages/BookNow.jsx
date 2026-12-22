@@ -141,7 +141,10 @@ export default function BookNow() {
               onChange={set('checkIn')}
               required
             />
-            <p className="error-msg">Please select a check-in date.</p>
+            <p className="error-msg">
+              <span aria-hidden="true">⚠</span>
+              <span>Please select a check-in date.</span>
+            </p>
           </div>
 
           <div>
@@ -158,7 +161,10 @@ export default function BookNow() {
               onChange={set('checkOut')}
               required
             />
-            <p className="error-msg">Check-out must be on or after check-in.</p>
+            <p className="error-msg">
+              <span aria-hidden="true">⚠</span>
+              <span>Check-out must be on or after check-in.</span>
+            </p>
           </div>
 
           <div>
@@ -177,7 +183,10 @@ export default function BookNow() {
               onChange={set('guests')}
               required
             />
-            <p className="error-msg">Enter at least 1 guest.</p>
+            <p className="error-msg">
+              <span aria-hidden="true">⚠</span>
+              <span>Enter at least 1 guest.</span>
+            </p>
           </div>
 
           <div>
@@ -194,7 +203,10 @@ export default function BookNow() {
               onChange={set('name')}
               required
             />
-            <p className="error-msg">Please enter your full name.</p>
+            <p className="error-msg">
+              <span aria-hidden="true">⚠</span>
+              <span>Please enter your full name.</span>
+            </p>
           </div>
 
           <div>
@@ -212,7 +224,10 @@ export default function BookNow() {
               onChange={set('phone')}
               required
             />
-            <p className="error-msg">Please enter your phone number.</p>
+            <p className="error-msg">
+              <span aria-hidden="true">⚠</span>
+              <span>Please enter your phone number.</span>
+            </p>
           </div>
 
           <div>
@@ -231,7 +246,10 @@ export default function BookNow() {
               value={f.email}
               onChange={set('email')}
             />
-            <p className="error-msg">Please enter a valid email address.</p>
+            <p className="error-msg">
+              <span aria-hidden="true">⚠</span>
+              <span>Please enter a valid email address.</span>
+            </p>
           </div>
 
           <div className="sm:col-span-2">
@@ -241,7 +259,7 @@ export default function BookNow() {
             <textarea
               id={`${baseId}-notes`}
               name="notes"
-              className="input min-h-28"
+              className="input min-h-28 resize-y"
               placeholder="Early check-in, extra bed, dietary preferences, or package name..."
               value={f.notes}
               onChange={set('notes')}
@@ -256,7 +274,7 @@ export default function BookNow() {
 
           <div className="sm:col-span-2" role="status" aria-live="polite">
             {submittedUrl && (
-              <div className="bg-cream border border-gold/50 rounded p-4 text-sm text-ink">
+              <div className="bg-cream/60 border border-periwinkle/50 rounded p-4 text-sm text-ink">
                 <p className="font-semibold text-brand">
                   Your booking enquiry for {f.property} is ready.
                 </p>
@@ -277,9 +295,9 @@ export default function BookNow() {
           </div>
         </form>
 
-        <aside className="royal-card p-6 space-y-5 bg-cream/60">
+        <aside className="royal-card p-6 space-y-5 bg-cream/35">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-gold-dark">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
               Selected Stay
             </p>
             <h3 className="text-2xl font-semibold mt-1">{activeProp.name}</h3>
@@ -288,7 +306,7 @@ export default function BookNow() {
             </p>
           </div>
 
-          <dl className="space-y-2.5 text-sm border-y border-brand/15 py-4">
+          <dl className="space-y-2.5 text-sm border-y border-periwinkle/35 py-4">
             <div className="flex justify-between gap-2">
               <dt className="text-muted">Room</dt>
               <dd className="font-medium text-brand text-right">{f.room}</dd>

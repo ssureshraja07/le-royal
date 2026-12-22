@@ -44,7 +44,7 @@ export default function BookingBar({ defaultProperty }) {
     >
       <form
         onSubmit={handleSubmit}
-        className="bg-white shadow-2xl border border-gold/30 rounded-md p-5 sm:p-6 grid gap-4 md:grid-cols-5 items-end"
+        className="bg-white shadow-2xl border border-periwinkle/40 rounded-md p-5 sm:p-6 grid gap-4 md:grid-cols-5 items-end"
       >
         <div>
           <label

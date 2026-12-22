@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import Img from './Img';
 import { site } from '../data/site';
-
-import logo from "../images/logo.png";
+import logo from '../images/logo.png';
 
 const links = [
   ['Home', '/'],
@@ -12,8 +10,6 @@ const links = [
   ['Offers', '/offers'],
   ['Contact Us', '/contact'],
 ];
-
-
 
 export default function Navbar() {
   const { pathname } = useLocation();
@@ -30,26 +26,30 @@ export default function Navbar() {
   }, [open]);
 
   const cls = ({ isActive }) =>
-    `nav-link relative py-1.5 text-sm font-medium tracking-wide transition-colors hover:text-gold ${isActive
-      ? 'text-gold after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-gold'
-      : 'text-white/95'
+    `nav-link relative py-1.5 text-sm font-medium tracking-wide transition-colors hover:text-sky ${
+      isActive
+        ? 'text-sky after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-sky'
+        : 'text-white/95'
     }`;
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 bg-brand/95 backdrop-blur-md border-b border-gold/20 shadow-lg">
+    <header className="fixed top-0 inset-x-0 z-40 bg-brand/95 backdrop-blur-md border-b border-sky/25 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-3 shrink-0">
-          <img
-            src={logo}
-            alt="Le Royal Hospitality crest"
-            className="h-11 w-11 rounded-full ring-1 ring-gold/60 bg-brand-dark"
-            priority
-          />
-          <div className="hidden sm:block">
-            <span className="font-serif text-white text-xl font-semibold tracking-wide block leading-none">
+          <span className="bg-white/95 px-2.5 py-1 rounded shadow-sm ring-1 ring-sky/40 inline-flex items-center">
+            <img
+              src={logo}
+              alt="Le Royal Hospitality"
+              className="h-8 sm:h-9 w-auto object-contain"
+              fetchPriority="high"
+              decoding="sync"
+            />
+          </span>
+          <div className="hidden lg:block">
+            <span className="font-serif text-white text-lg font-semibold tracking-wide block leading-none">
               {site.name}
             </span>
-            <span className="text-[10px] uppercase tracking-[0.22em] text-gold block mt-1">
+            <span className="text-[10px] uppercase tracking-[0.22em] text-sky block mt-1">
               Tamil Nadu
             </span>
           </div>
@@ -61,14 +61,14 @@ export default function Navbar() {
               {label}
             </NavLink>
           ))}
-          <Link to="/book-now" className="btn !py-2.5 !px-5">
+          <Link to="/book-now" className="btn-sky !py-2.5 !px-5">
             Book Now
           </Link>
         </nav>
 
         <button
           type="button"
-          className="md:hidden inline-flex items-center justify-center min-h-11 min-w-11 px-3 rounded text-white border border-gold/40 hover:bg-brand-light transition-colors"
+          className="md:hidden inline-flex items-center justify-center min-h-11 min-w-11 px-3 rounded text-white border border-sky/45 hover:bg-brand-dark transition-colors"
           onClick={() => setOpenPath((p) => (p === pathname ? null : pathname))}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -96,7 +96,7 @@ export default function Navbar() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="md:hidden bg-brand-light border-t border-gold/20 px-4 pb-6 pt-4 flex flex-col gap-3 shadow-2xl"
+          className="md:hidden bg-brand-dark border-t border-sky/25 px-4 pb-6 pt-4 flex flex-col gap-3 shadow-2xl"
         >
           {links.map(([label, to]) => (
             <NavLink
@@ -104,16 +104,17 @@ export default function Navbar() {
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `py-2.5 px-3 rounded text-base font-medium transition-colors ${isActive
-                  ? 'bg-brand text-gold border-l-2 border-gold'
-                  : 'text-white hover:bg-brand/60'
+                `py-2.5 px-3 rounded text-base font-medium transition-colors ${
+                  isActive
+                    ? 'bg-brand text-sky border-l-2 border-sky'
+                    : 'text-white hover:bg-brand/60'
                 }`
               }
             >
               {label}
             </NavLink>
           ))}
-          <Link to="/book-now" className="btn mt-2 w-full">
+          <Link to="/book-now" className="btn-sky mt-2 w-full">
             Book Now
           </Link>
         </nav>

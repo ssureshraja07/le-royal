@@ -40,7 +40,7 @@ export default function Contact() {
             <div className="space-y-2 text-sm">
               <p>
                 <span className="font-semibold text-brand">Phone:</span>{' '}
-                <a href={telLink()} className="hover:text-gold-dark underline underline-offset-4">
+                <a href={telLink()} className="hover:text-brand-light underline underline-offset-4">
                   {site.phone}
                 </a>
               </p>
@@ -48,7 +48,7 @@ export default function Contact() {
                 <span className="font-semibold text-brand">Email:</span>{' '}
                 <a
                   href={`mailto:${site.email}`}
-                  className="hover:text-gold-dark underline underline-offset-4"
+                  className="hover:text-brand-light underline underline-offset-4"
                 >
                   {site.email}
                 </a>
@@ -67,7 +67,7 @@ export default function Contact() {
 
           <div className="royal-card p-6 space-y-3">
             <h3 className="text-xl font-semibold">Property Desks</h3>
-            <ul className="divide-y divide-brand/10 text-sm">
+            <ul className="divide-y divide-periwinkle/25 text-sm">
               {properties.map((p) => (
                 <li key={p.slug} className="py-2.5 flex flex-wrap justify-between gap-2">
                   <span className="font-medium text-brand">
@@ -83,7 +83,7 @@ export default function Contact() {
 
           <iframe
             title="Le Royal Hospitality Head Office Google Map"
-            className="w-full h-72 rounded-md border border-brand/15 shadow-md"
+            className="w-full h-72 rounded-md border border-periwinkle/40 shadow-md"
             loading="lazy"
             src={`https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`}
           />
@@ -117,7 +117,10 @@ export default function Contact() {
               onChange={set('name')}
               required
             />
-            <p className="error-msg">Please enter your full name.</p>
+            <p className="error-msg">
+              <span aria-hidden="true">⚠</span>
+              <span>Please enter your full name.</span>
+            </p>
           </div>
 
           <div>
@@ -139,7 +142,10 @@ export default function Contact() {
               onChange={set('phone')}
               required
             />
-            <p className="error-msg">Please enter a valid contact number.</p>
+            <p className="error-msg">
+              <span aria-hidden="true">⚠</span>
+              <span>Please enter a valid contact number.</span>
+            </p>
           </div>
 
           <div>
@@ -158,7 +164,10 @@ export default function Contact() {
               value={f.email}
               onChange={set('email')}
             />
-            <p className="error-msg">Please enter a valid email address.</p>
+            <p className="error-msg">
+              <span aria-hidden="true">⚠</span>
+              <span>Please enter a valid email address.</span>
+            </p>
           </div>
 
           <div>
@@ -168,12 +177,15 @@ export default function Contact() {
             <textarea
               id={`${baseId}-msg`}
               name="message"
-              className="input min-h-36"
+              className="input min-h-36 resize-y"
               value={f.message}
               onChange={set('message')}
               required
             />
-            <p className="error-msg">Please include a brief message.</p>
+            <p className="error-msg">
+              <span aria-hidden="true">⚠</span>
+              <span>Please include a brief message.</span>
+            </p>
           </div>
 
           <button type="submit" className="btn w-full">
@@ -182,7 +194,7 @@ export default function Contact() {
 
           <div role="status" aria-live="polite">
             {submittedUrl && (
-              <div className="bg-cream border border-gold/50 rounded p-4 text-sm text-ink">
+              <div className="bg-cream/60 border border-periwinkle/50 rounded p-4 text-sm text-ink">
                 <p className="font-semibold text-brand">Enquiry prepared for WhatsApp.</p>
                 <p className="text-xs text-muted mt-1">
                   If WhatsApp did not open automatically,{' '}

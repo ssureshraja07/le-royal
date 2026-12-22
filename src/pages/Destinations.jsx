@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import Img from '../components/Img';
 import SectionTitle from '../components/SectionTitle';
 import { properties } from '../data/properties';
 
@@ -15,28 +14,32 @@ export default function Destinations() {
       <div className="grid md:grid-cols-3 gap-8">
         {properties.map((p) => (
           <article key={p.slug} className="royal-card overflow-hidden flex flex-col">
-            <Link to={`/destinations/${p.slug}`} className="group block relative overflow-hidden">
+            <Link to={`/destinations/${p.slug}`} className="group block overflow-hidden">
               <img
                 src={p.card}
                 alt={`${p.name} in ${p.place}`}
                 className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
               />
-              <span className="absolute top-3 left-3 bg-brand/90 text-gold text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-gold/30">
-                {p.place}
-              </span>
             </Link>
             <div className="p-6 flex-1 flex flex-col">
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
-                {p.status}
-              </p>
-              <h2 className="text-2xl font-semibold mt-1">{p.name}</h2>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-light">
+                  {p.status}
+                </p>
+                <span className="bg-cream text-brand text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-periwinkle/40">
+                  {p.place}
+                </span>
+              </div>
+              <h2 className="text-2xl font-semibold mt-2">{p.name}</h2>
               <p className="text-xs text-muted mt-0.5">{p.region}</p>
               <p className="text-sm text-muted mt-3 flex-1 leading-relaxed">{p.tagline}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {p.highlights.map((h) => (
                   <span
                     key={h}
-                    className="text-xs bg-cream text-brand px-2.5 py-1 rounded border border-brand/10"
+                    className="text-xs bg-cream/60 text-brand px-2.5 py-1 rounded border border-periwinkle/35"
                   >
                     {h}
                   </span>

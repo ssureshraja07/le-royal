@@ -19,7 +19,7 @@ export default function Img({
         role={decorative ? undefined : 'img'}
         aria-label={decorative ? undefined : alt || name}
         aria-hidden={decorative ? 'true' : undefined}
-        className={`${className} bg-gradient-to-br from-brand to-brand-light flex items-center justify-center text-gold text-xs p-3 text-center`}
+        className={`${className} bg-gradient-to-br from-brand to-brand-light flex items-center justify-center text-cream text-xs p-3 text-center`}
       >
         <span>{alt || name}</span>
       </div>

@@ -12,7 +12,7 @@ export default function SectionTitle({
       {eyebrow && (
         <p
           className={`text-xs font-semibold uppercase tracking-[0.22em] mb-2 ${
-            light ? 'text-gold' : 'text-gold-dark'
+            light ? 'text-sky' : 'text-brand-light'
           }`}
         >
           {eyebrow}
@@ -25,11 +25,15 @@ export default function SectionTitle({
       >
         {title}
       </Heading>
-      <div className={`h-0.5 w-16 bg-gold mt-3 ${center ? 'mx-auto' : ''}`} />
+      <div
+        className={`h-0.5 w-16 mt-3 ${light ? 'bg-sky' : 'bg-periwinkle'} ${
+          center ? 'mx-auto' : ''
+        }`}
+      />
       {sub && (
         <p
           className={`mt-4 max-w-2xl ${center ? 'mx-auto' : ''} ${
-            light ? 'text-white/80' : 'text-muted'
+            light ? 'text-cream/90' : 'text-muted'
           }`}
         >
           {sub}

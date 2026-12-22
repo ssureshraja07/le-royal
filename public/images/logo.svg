@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <circle cx="64" cy="64" r="62" fill="#0F2E24" stroke="#D4AF37" stroke-width="2.5" />
-  <circle cx="64" cy="64" r="54" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1" />
+  <circle cx="64" cy="64" r="62" fill="#20358F" stroke="#91BBF1" stroke-width="2.5" />
+  <circle cx="64" cy="64" r="54" stroke="#91BBF1" stroke-opacity="0.55" stroke-width="1" />
   <path
     d="M42 46L50 32L64 43L78 32L86 46L82 54H46L42 46Z"
-    fill="#D4AF37"
+    fill="#91BBF1"
   />
   <path
     d="M44 86C52 94 76 94 84 86"
-    stroke="#D4AF37"
+    stroke="#91BBF1"
     stroke-width="2"
     stroke-linecap="round"
   />
@@ -15,7 +15,7 @@
     x="64"
     y="77"
     text-anchor="middle"
-    fill="#D4AF37"
+    fill="#E0E0F9"
     font-family="Georgia, serif"
     font-size="26"
     font-weight="700"

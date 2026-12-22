@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0F2E24" />
-  <rect x="4" y="4" width="56" height="56" rx="12" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect width="64" height="64" rx="16" fill="#20358F" />
+  <rect x="4" y="4" width="56" height="56" rx="12" stroke="#91BBF1" stroke-opacity="0.65" stroke-width="1.5" />
   <path
     d="M22 20L27 14L32 19L37 14L42 20L40 24H24L22 20Z"
-    fill="#D4AF37"
+    fill="#91BBF1"
   />
   <text
     x="32"
     y="44"
     text-anchor="middle"
-    fill="#D4AF37"
+    fill="#E0E0F9"
     font-family="Georgia, serif"
     font-size="20"
     font-weight="700"

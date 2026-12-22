@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Img from '../components/Img';
 import SectionTitle from '../components/SectionTitle';
 
-import about from "../images/about.png"
+import about from '../images/about.png';
 
 const team = [
   {
@@ -74,19 +74,21 @@ const why = [
 export default function About() {
   return (
     <>
-      <section className="relative h-72 sm:h-80 flex items-center justify-center">
+      <section className="relative h-80 sm:h-96 flex items-center justify-center">
         <img
           src={about}
-          alt="Heritage facade of La Feliz Palacio in Yercaud"
-          className="absolute inset-0 w-full h-full"
-          priority
+          alt="Misty mountain balcony view at Le Royal Hospitality"
+          className="absolute inset-0 w-full h-full object-cover"
+          fetchPriority="high"
+          decoding="sync"
         />
-        <div className="absolute inset-0 bg-brand-dark/75" />
         <div className="relative z-10 text-center px-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold mb-2">
-            Our Story &amp; Philosophy
-          </p>
-          <h1 className="!text-white text-4xl sm:text-5xl font-semibold">About Us</h1>
+          <div className="bg-white/92 backdrop-blur-md px-8 py-6 rounded-md shadow-xl border border-cream">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-light mb-2">
+              Our Story &amp; Philosophy
+            </p>
+            <h1 className="text-brand text-4xl sm:text-5xl font-semibold">About Us</h1>
+          </div>
         </div>
       </section>
 
@@ -107,10 +109,10 @@ export default function About() {
         />
       </section>
 
-      <section className="bg-cream py-20">
+      <section className="bg-cream/45 py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8">
-          <article className="bg-white p-8 rounded-md shadow-md border-t-4 border-gold">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gold-dark">
+          <article className="bg-white p-8 rounded-md shadow-md border-t-4 border-brand-light">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
               Looking Forward
             </p>
             <h2 className="text-3xl font-semibold mt-1 mb-3">Our Vision</h2>
@@ -119,7 +121,7 @@ export default function About() {
             </p>
           </article>
           <article className="bg-white p-8 rounded-md shadow-md border-t-4 border-brand">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gold-dark">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
               Daily Promise
             </p>
             <h2 className="text-3xl font-semibold mt-1 mb-3">Our Mission</h2>
@@ -136,9 +138,9 @@ export default function About() {
           {history.map((item) => (
             <div
               key={item.year}
-              className="flex flex-col sm:flex-row gap-4 sm:gap-8 border-l-2 border-gold pl-6"
+              className="flex flex-col sm:flex-row gap-4 sm:gap-8 border-l-2 border-periwinkle pl-6"
             >
-              <span className="font-serif text-gold-dark text-3xl font-semibold shrink-0 sm:w-20">
+              <span className="font-serif text-brand-light text-3xl font-semibold shrink-0 sm:w-20">
                 {item.year}
               </span>
               <div>
@@ -150,7 +152,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-cream py-20">
+      <section className="bg-cream/45 py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <SectionTitle
             eyebrow="Leadership"
@@ -163,10 +165,10 @@ export default function About() {
                 <Img
                   name={member.img}
                   alt={`${member.name}, ${member.role}`}
-                  className="w-44 h-44 rounded-full mx-auto ring-2 ring-gold/50"
+                  className="w-44 h-44 rounded-full mx-auto ring-2 ring-periwinkle/50"
                 />
                 <h3 className="text-2xl font-semibold mt-5">{member.name}</h3>
-                <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark mt-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-light mt-1">
                   {member.role}
                 </p>
                 <p className="text-sm text-muted mt-3 leading-relaxed">{member.bio}</p>
@@ -186,7 +188,7 @@ export default function About() {
           {expertise.map((item) => (
             <article
               key={item.title}
-              className="bg-white p-6 rounded-md shadow-sm border border-brand/10"
+              className="bg-white p-6 rounded-md shadow-sm border border-periwinkle/30"
             >
               <h3 className="text-xl font-semibold">{item.title}</h3>
               <p className="text-sm text-muted mt-2 leading-relaxed">{item.text}</p>
@@ -203,7 +205,7 @@ export default function About() {
           {why.map((w) => (
             <li
               key={w}
-              className="border-l-4 border-gold bg-white shadow-sm px-5 py-4 rounded-r text-sm text-ink"
+              className="border-l-4 border-brand-light bg-white shadow-sm px-5 py-4 rounded-r text-sm text-ink"
             >
               {w}
             </li>

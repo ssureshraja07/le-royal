@@ -5,8 +5,8 @@ import BookingBar from '../components/BookingBar';
 import { properties } from '../data/properties';
 import { experiences, instagramFeed, offers, site, telLink, waLink } from '../data/site';
 
-import welcome from "../images/chennai/IMG (6).jpg";
-import home from "../images/home.png"
+import welcome from '../images/chennai/IMG (6).jpg';
+import home from '../images/home.png';
 
 export default function Home() {
   return (
@@ -14,28 +14,35 @@ export default function Home() {
       <section className="relative min-h-[540px] h-[76vh] max-h-[760px] flex items-center">
         <img
           src={home}
-          alt="Le Royal Hospitality hill-station palace resort at golden hour"
-          className="absolute inset-0 w-full h-full"
-          priority
+          alt="Le Royal Hospitality hill-station palace resort overlooking misty hills"
+          className="absolute inset-0 w-full h-full object-cover"
+          fetchPriority="high"
+          decoding="sync"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand/65 to-brand/30" />
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 text-white pb-10">
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-gold mb-3">
-            Le Royal Hospitality · Tamil Nadu
-          </p>
-          <h1 className="!text-white text-4xl sm:text-5xl md:text-6xl font-bold max-w-2xl leading-tight">
-            Stay like royalty, in the hills and the city.
-          </h1>
-          <p className="mt-4 max-w-xl text-base sm:text-lg text-white/90 leading-relaxed">
-            Three distinctive sanctuaries across Yercaud, Kolli Hills, and Chennai — united by warm Tamil hospitality and timeless elegance.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link to="/book-now" className="btn">
-              Book Your Stay
-            </Link>
-            <Link to="/destinations" className="btn-outline">
-              Explore Properties
-            </Link>
+
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+          <div className="max-w-xl bg-white/92 backdrop-blur-md p-6 sm:p-8 rounded-md shadow-2xl border border-cream">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-brand-light mb-3">
+              Le Royal Hospitality · Tamil Nadu
+            </p>
+
+            <h1 className="text-brand text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+              Stay like royalty, in the hills and the city.
+            </h1>
+
+            <p className="mt-4 text-base sm:text-lg text-ink/90 leading-relaxed">
+              Three distinctive sanctuaries across Yercaud, Kolli Hills, and Chennai — united by warm Tamil hospitality and timeless elegance.
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-4">
+              <Link to="/book-now" className="btn">
+                Book Your Stay
+              </Link>
+
+              <Link to="/destinations" className="btn-outline-brand">
+                Explore Properties
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -56,7 +63,7 @@ export default function Home() {
             Every property brings together architectural character, regional South Indian dining, and attentive personal service designed for family retreats, romantic escapes, and executive stays alike.
           </p>
 
-          <dl className="mt-8 grid grid-cols-3 gap-4 border-y border-brand/15 py-5">
+          <dl className="mt-8 grid grid-cols-3 gap-4 border-y border-periwinkle/35 py-5">
             <div>
               <dt className="text-xs uppercase tracking-wider text-muted">Destinations</dt>
               <dd className="font-serif text-3xl font-semibold text-brand mt-1">3</dd>
@@ -75,20 +82,27 @@ export default function Home() {
             Know More About Us
           </Link>
         </div>
-        <div className="relative">
+
+        <figure className="rounded-md overflow-hidden shadow-xl border border-periwinkle/35 bg-brand">
           <img
             src={welcome}
-            alt="Teakwood colonnade veranda lounge at Le Royal Hospitality"
-            className="w-full h-[380px] sm:h-[440px] rounded-md shadow-xl"
+            alt="Welcoming lobby and colonnade interior at Le Royal Hospitality"
+            className="w-full h-[340px] sm:h-[400px] object-cover"
+            loading="lazy"
+            decoding="async"
           />
-          <div className="hidden sm:block absolute -bottom-5 -left-5 bg-brand text-white px-6 py-4 rounded shadow-xl border border-gold/40">
-            <p className="text-xs uppercase tracking-[0.2em] text-gold">Signature Standard</p>
-            <p className="font-serif text-xl mt-1">Curated Hills &amp; City Stays</p>
-          </div>
-        </div>
+          <figcaption className="px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2 border-t border-sky/25">
+            <span className="text-xs uppercase tracking-[0.2em] text-sky font-semibold">
+              Signature Standard
+            </span>
+            <span className="font-serif text-lg sm:text-xl">
+              Curated Hills &amp; City Stays
+            </span>
+          </figcaption>
+        </figure>
       </section>
 
-      <section className="bg-cream py-20">
+      <section className="bg-cream/45 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionTitle
             eyebrow="Destinations"
@@ -98,27 +112,31 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-8">
             {properties.map((p) => (
               <article key={p.slug} className="royal-card overflow-hidden flex flex-col">
-                <Link to={`/destinations/${p.slug}`} className="group block relative overflow-hidden">
+                <Link to={`/destinations/${p.slug}`} className="group block overflow-hidden">
                   <img
                     src={p.card}
                     alt={`${p.name} in ${p.place}`}
                     className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
                   />
-                  <span className="absolute top-3 left-3 bg-brand/90 text-gold text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-gold/30">
-                    {p.place}
-                  </span>
                 </Link>
                 <div className="p-6 flex-1 flex flex-col">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
-                    {p.status}
-                  </p>
-                  <h3 className="text-2xl font-semibold mt-1">{p.name}</h3>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-brand-light">
+                      {p.status}
+                    </p>
+                    <span className="bg-cream text-brand text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-periwinkle/40">
+                      {p.place}
+                    </span>
+                  </div>
+                  <h3 className="text-2xl font-semibold mt-2">{p.name}</h3>
                   <p className="text-sm text-muted mt-2 flex-1">{p.tagline}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {p.highlights.map((h) => (
                       <span
                         key={h}
-                        className="text-xs bg-cream text-brand px-2.5 py-1 rounded border border-brand/10"
+                        className="text-xs bg-cream/60 text-brand px-2.5 py-1 rounded border border-periwinkle/35"
                       >
                         {h}
                       </span>
@@ -143,14 +161,20 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-8">
           {offers.map((o) => (
             <article key={o.title} className="royal-card overflow-hidden flex flex-col">
-              <img src={o.img} alt={o.alt} className="w-full h-56" />
+              <img
+                src={o.img}
+                alt={o.alt}
+                className="w-full h-56 object-cover"
+                loading="lazy"
+                decoding="async"
+              />
               <div className="p-6 flex-1 flex flex-col">
-                <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-light">
                   {o.badge}
                 </p>
                 <h3 className="text-2xl font-semibold mt-1">{o.title}</h3>
                 <p className="text-sm text-muted mt-2 flex-1">{o.text}</p>
-                <p className="text-xs font-medium text-brand bg-cream px-3 py-2 rounded mt-4">
+                <p className="text-xs font-medium text-brand bg-cream/60 px-3 py-2 rounded mt-4 border border-periwinkle/25">
                   Includes: {o.highlight}
                 </p>
                 <div className="mt-5 flex gap-3">
@@ -186,20 +210,21 @@ export default function Home() {
             {experiences.map((e) => (
               <article
                 key={e.title}
-                className="group relative rounded-md overflow-hidden border border-gold/25 bg-brand-dark shadow-lg"
+                className="group rounded-md overflow-hidden border border-sky/25 bg-brand-dark shadow-lg flex flex-col"
               >
-                <Img
-                  name={e.img}
-                  alt={e.alt}
-                  className="w-full h-72 transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/45 to-transparent" />
-                <div className="absolute bottom-0 inset-x-0 p-5">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
+                <div className="overflow-hidden">
+                  <Img
+                    name={e.img}
+                    alt={e.alt}
+                    className="w-full h-52 transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-5 flex-1 flex flex-col">
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-sky font-semibold">
                     {e.place}
                   </p>
                   <h3 className="!text-white text-xl font-semibold mt-1">{e.title}</h3>
-                  <p className="text-xs text-white/80 mt-1.5 leading-relaxed">{e.desc}</p>
+                  <p className="text-xs text-cream/90 mt-1.5 leading-relaxed">{e.desc}</p>
                 </div>
               </article>
             ))}
@@ -213,7 +238,7 @@ export default function Home() {
           title="Moments from Le Royal"
           sub="Follow our latest seasonal highlights, misty sunrises, and culinary stories on Instagram."
         />
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {instagramFeed.map((item, idx) => (
             <a
               key={idx}
@@ -221,14 +246,16 @@ export default function Home() {
               target="_blank"
               rel="noreferrer"
               aria-label={`View on Instagram: ${item.caption}`}
-              className="group relative aspect-square rounded overflow-hidden shadow-sm border border-brand/10"
+              className="group rounded overflow-hidden shadow-sm border border-periwinkle/30 bg-white flex flex-col"
             >
-              <Img
-                name={item.img}
-                alt={item.caption}
-                className="w-full h-full transition-transform duration-500 group-hover:scale-105"
-              />
-              <span className="absolute inset-x-0 bottom-0 bg-brand-dark/80 text-white text-[11px] px-2.5 py-1.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+              <div className="aspect-square overflow-hidden">
+                <Img
+                  name={item.img}
+                  alt={item.caption}
+                  className="w-full h-full transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <span className="px-2.5 py-2 text-[11px] font-medium text-brand bg-white group-hover:bg-cream/50 transition-colors flex-1">
                 {item.caption}
               </span>
             </a>
@@ -246,9 +273,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-cream py-16 px-4 sm:px-6 border-t border-brand/10">
+      <section className="bg-cream/45 py-16 px-4 sm:px-6 border-t border-periwinkle/30">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-light">
             Concierge Reservations
           </p>
           <h2 className="text-3xl md:text-4xl font-semibold mt-2">

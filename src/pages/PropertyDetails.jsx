@@ -6,13 +6,22 @@ import BookingBar from '../components/BookingBar';
 import { properties } from '../data/properties';
 import { site, telLink, waLink } from '../data/site';
 
-// Imported image (path) -> <img>. Plain file name like 'exp-stream.jpg' -> old <Img>.
-function Photo({ src, alt, className }) {
+// Imported image (path / data URI) -> <img>. Plain file name like 'exp-stream.jpg' -> <Img>.
+function Photo({ src, alt, className = '', priority = false }) {
   if (!src) return null;
   if (src.includes('/')) {
-    return <img src={src} alt={alt} className={`object-cover ${className}`} />;
+    return (
+      <img
+        src={src}
+        alt={alt}
+        loading={priority ? undefined : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
+        decoding={priority ? 'sync' : 'async'}
+        className={`object-cover ${className}`}
+      />
+    );
   }
-  return <Img name={src} alt={alt} className={className} />;
+  return <Img name={src} alt={alt} className={className} priority={priority} />;
 }
 
 function CheckList({ items }) {
@@ -21,7 +30,7 @@ function CheckList({ items }) {
       {items.map((item) => (
         <li
           key={item}
-          className="border-l-4 border-gold bg-white shadow-sm px-4 py-3.5 rounded-r text-sm text-ink"
+          className="border-l-4 border-brand-light bg-white shadow-sm px-4 py-3.5 rounded-r text-sm text-ink"
         >
           {item}
         </li>
@@ -58,24 +67,26 @@ export default function PropertyDetails() {
           src={p.hero}
           alt={`${p.name} in ${p.place}`}
           className="absolute inset-0 w-full h-full"
+          priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/85 via-brand/55 to-brand-dark/40" />
-        <div className="relative z-10 text-center text-white px-4 pb-8 max-w-3xl">
-          <Link
-            to="/destinations"
-            className="inline-block text-xs uppercase tracking-[0.22em] text-gold hover:underline mb-3"
-          >
-            ← All Destinations
-          </Link>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/85 mb-2">
-            {p.status}
-          </p>
-          <h1 className="!text-white text-4xl sm:text-5xl md:text-6xl font-semibold">
-            {p.name}
-          </h1>
-          <p className="mt-2 text-gold text-base sm:text-lg font-medium">
-            {p.place} · {p.region}
-          </p>
+        <div className="relative z-10 text-center px-4 pb-8 max-w-2xl w-full">
+          <div className="bg-white/92 backdrop-blur-md px-6 sm:px-8 py-6 rounded-md shadow-xl border border-cream">
+            <Link
+              to="/destinations"
+              className="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-brand-light hover:text-brand hover:underline mb-3"
+            >
+              ← All Destinations
+            </Link>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted mb-2">
+              {p.status}
+            </p>
+            <h1 className="text-brand text-4xl sm:text-5xl md:text-6xl font-semibold">
+              {p.name}
+            </h1>
+            <p className="mt-2 text-brand-light text-base sm:text-lg font-medium">
+              {p.place} · {p.region}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -88,7 +99,7 @@ export default function PropertyDetails() {
           {p.highlights.map((h) => (
             <span
               key={h}
-              className="text-xs font-semibold uppercase tracking-wider bg-cream text-brand px-4 py-1.5 rounded-full border border-gold/40"
+              className="text-xs font-semibold uppercase tracking-wider bg-cream/60 text-brand px-4 py-1.5 rounded-full border border-periwinkle/45"
             >
               {h}
             </span>
@@ -96,7 +107,7 @@ export default function PropertyDetails() {
         </div>
       </section>
 
-      <section className="bg-cream py-20">
+      <section className="bg-cream/45 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <SectionTitle
             eyebrow="Accommodations"
@@ -110,7 +121,7 @@ export default function PropertyDetails() {
                 <div className="p-6 flex-1 flex flex-col">
                   <div className="flex items-baseline justify-between gap-2">
                     <h3 className="text-2xl font-semibold">{r.name}</h3>
-                    <span className="text-xs font-semibold text-gold-dark shrink-0">
+                    <span className="text-xs font-semibold text-brand-light shrink-0">
                       {r.price}
                     </span>
                   </div>
@@ -137,7 +148,7 @@ export default function PropertyDetails() {
         <CheckList items={p.amenities} />
       </section>
 
-      <section className="bg-cream py-16">
+      <section className="bg-cream/45 py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <SectionTitle eyebrow="On-Site" title="Facilities & Services" />
           <CheckList items={p.facilities} />
@@ -150,21 +161,23 @@ export default function PropertyDetails() {
           title="Photo Gallery"
           sub="Select any photograph to view it in detail."
         />
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {p.gallery.map((g, idx) => (
             <button
               key={`${g.img}-${idx}`}
               type="button"
               onClick={() => setSelectedPhoto(g)}
               aria-label={`View photo: ${g.caption}`}
-              className="group relative rounded overflow-hidden shadow-md text-left cursor-pointer"
+              className="group rounded overflow-hidden shadow-md border border-periwinkle/30 bg-white text-left cursor-pointer flex flex-col"
             >
-              <Photo
-                src={g.img}
-                alt={g.caption}
-                className="w-full h-40 sm:h-48 transition-transform duration-500 group-hover:scale-105"
-              />
-              <span className="absolute inset-x-0 bottom-0 bg-brand-dark/80 text-white text-xs px-3 py-2 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+              <div className="overflow-hidden w-full">
+                <Photo
+                  src={g.img}
+                  alt={g.caption}
+                  className="w-full h-40 sm:h-44 transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <span className="px-3 py-2 text-xs font-medium text-brand bg-white group-hover:bg-cream/50 transition-colors flex-1 w-full">
                 {g.caption}
               </span>
             </button>
@@ -179,20 +192,20 @@ export default function PropertyDetails() {
         onClick={(e) => {
           if (e.target === dialogRef.current) closeModal();
         }}
-        className="m-auto max-w-4xl w-[92vw] rounded-md bg-brand-dark text-white p-0 border border-gold/40 shadow-2xl backdrop:bg-black/75"
+        className="m-auto max-w-4xl w-[92vw] rounded-md bg-brand-dark text-white p-0 border border-sky/40 shadow-2xl backdrop:bg-black/75"
       >
         {selectedPhoto && (
           <div>
             <Photo
               src={selectedPhoto.img}
               alt={selectedPhoto.caption}
-              className="w-full max-h-[75vh] !object-contain bg-black"
+              className="w-full max-h-[75vh] !object-contain bg-neutral-950"
             />
             <div className="flex items-center justify-between gap-4 px-5 py-4">
-              <p id="gallery-dialog-caption" className="text-sm text-white/90">
+              <p id="gallery-dialog-caption" className="text-sm text-cream">
                 {selectedPhoto.caption}
               </p>
-              <button type="button" onClick={closeModal} className="btn !py-2 !px-4 shrink-0">
+              <button type="button" onClick={closeModal} className="btn-sky !py-2 !px-4 shrink-0">
                 Close
               </button>
             </div>
@@ -212,12 +225,12 @@ export default function PropertyDetails() {
             {p.experiences.map((exp) => (
               <article
                 key={exp.title}
-                className="bg-brand-dark rounded-md overflow-hidden border border-gold/25 shadow-lg"
+                className="bg-brand-dark rounded-md overflow-hidden border border-sky/25 shadow-lg flex flex-col"
               >
                 <Photo src={exp.img} alt={exp.title} className="w-full h-48" />
-                <div className="p-5">
-                  <h3 className="!text-gold text-xl font-semibold">{exp.title}</h3>
-                  <p className="text-sm text-white/80 mt-2 leading-relaxed">{exp.detail}</p>
+                <div className="p-5 flex-1">
+                  <h3 className="!text-sky text-xl font-semibold">{exp.title}</h3>
+                  <p className="text-sm text-cream/90 mt-2 leading-relaxed">{exp.detail}</p>
                 </div>
               </article>
             ))}
@@ -236,7 +249,7 @@ export default function PropertyDetails() {
                 <span className="font-semibold text-brand">Direct Line:</span>{' '}
                 <a
                   href={telLink(p.phone || site.phone)}
-                  className="text-ink hover:text-gold-dark underline underline-offset-4"
+                  className="text-ink hover:text-brand-light underline underline-offset-4"
                 >
                   {p.phone || site.phone}
                 </a>
@@ -245,7 +258,7 @@ export default function PropertyDetails() {
                 <span className="font-semibold text-brand">Email:</span>{' '}
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-ink hover:text-gold-dark underline underline-offset-4"
+                  className="text-ink hover:text-brand-light underline underline-offset-4"
                 >
                   {site.email}
                 </a>
@@ -267,7 +280,7 @@ export default function PropertyDetails() {
           </div>
           <iframe
             title={`Map showing location of ${p.name}`}
-            className="w-full h-80 rounded-md border border-brand/15 shadow-md"
+            className="w-full h-80 rounded-md border border-periwinkle/40 shadow-md"
             loading="lazy"
             src={`https://www.google.com/maps?q=${encodeURIComponent(p.address)}&output=embed`}
           />

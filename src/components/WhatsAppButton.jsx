@@ -7,7 +7,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with Le Royal Hospitality on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 min-h-12 bg-emerald-700 text-white rounded-full px-5 py-3 shadow-2xl border border-gold/40 font-semibold text-sm hover:bg-emerald-800 transition-colors"
+      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 min-h-12 bg-emerald-700 text-white rounded-full px-5 py-3 shadow-2xl border border-sky/50 font-semibold text-sm hover:bg-emerald-800 transition-colors"
     >
       <svg
         aria-hidden="true"
