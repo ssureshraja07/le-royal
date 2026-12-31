@@ -34,23 +34,23 @@ export default function Navbar() {
   }, [open]);
 
   const cls = ({ isActive }) =>
-    `nav-link relative px-4 py-2 rounded-full text-sm font-medium tracking-wide transition-all duration-200 ${
+    `nav-link relative px-3.5 py-2 text-xs uppercase font-medium tracking-[0.16em] transition-all duration-200 whitespace-nowrap ${
       isActive
-        ? 'bg-white/18 text-white shadow-inner ring-1 ring-white/20'
-        : 'text-white/85 hover:text-white hover:bg-white/10'
+        ? 'text-sky after:absolute after:left-1/2 after:-translate-x-1/2 after:bottom-0 after:h-[2px] after:w-5 after:rounded-full after:bg-sky'
+        : 'text-white/85 hover:text-sky'
     }`;
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 pointer-events-none">
       <div
-        className={`pointer-events-auto max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4 rounded-2xl border transition-all duration-300 ${
+        className={`pointer-events-auto max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[74px] flex items-center justify-between gap-4 rounded-full border transition-all duration-300 ${
           scrolled
-            ? 'bg-brand-dark/92 backdrop-blur-xl border-white/15 shadow-[0_16px_40px_-12px_rgba(37,32,59,0.55)]'
-            : 'bg-brand/85 backdrop-blur-lg border-white/15 shadow-[0_12px_32px_-12px_rgba(59,47,110,0.45)]'
+            ? 'bg-brand-dark/95 backdrop-blur-xl border-sky/35 shadow-[0_18px_44px_-12px_rgba(9,29,22,0.7)]'
+            : 'bg-brand/88 backdrop-blur-lg border-sky/25 shadow-[0_12px_32px_-12px_rgba(9,29,22,0.5)]'
         }`}
       >
         <Link to="/" className="flex items-center gap-3 shrink-0 group">
-          <span className="bg-white/95 px-2.5 py-1 rounded-xl shadow-sm ring-1 ring-sky/40 inline-flex items-center transition-transform duration-200 group-hover:scale-[1.03]">
+          <span className="bg-white/95 px-2.5 py-1 rounded-full shadow-sm ring-1 ring-sky/45 inline-flex items-center transition-transform duration-200 group-hover:scale-[1.03]">
             <img
               src={logo}
               alt="Le Royal Hospitality"
@@ -63,7 +63,7 @@ export default function Navbar() {
             <span className="font-serif text-white text-xl font-semibold tracking-wide block leading-none">
               {site.name}
             </span>
-            <span className="text-[10px] uppercase tracking-[0.26em] text-sky block mt-1">
+            <span className="text-[9px] uppercase tracking-[0.3em] text-sky/90 block mt-1">
               Luxury Stays · Tamil Nadu
             </span>
           </div>
@@ -71,7 +71,7 @@ export default function Navbar() {
 
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-white/8 border border-white/10"
+          className="hidden md:flex items-center gap-1 lg:gap-2"
         >
           {links.map(([label, to]) => (
             <NavLink key={to} to={to} end={to === '/'} className={cls}>
@@ -80,19 +80,19 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+        <div className="hidden md:flex items-center gap-3 shrink-0 pl-4 border-l border-sky/25">
           <a
             href={telLink()}
             aria-label={`Call ${site.phone}`}
             title={site.phone}
-            className="inline-flex items-center justify-center h-10 w-10 rounded-full text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-colors"
+            className="inline-flex items-center justify-center h-9 w-9 rounded-full text-sky hover:text-brand-dark bg-white/5 hover:bg-sky border border-sky/35 transition-colors duration-200"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
               className="w-4 h-4 stroke-current"
               fill="none"
-              strokeWidth="2"
+              strokeWidth="1.9"
               strokeLinecap="round"
               strokeLinejoin="round"
             >
@@ -101,13 +101,13 @@ export default function Navbar() {
           </a>
           <Link
             to="/book-now"
-            className="btn-sky !rounded-full !min-h-10 !py-2 !px-5 !text-xs sm:!text-sm shadow-md"
+            className="btn-sky !rounded-full !min-h-10 !py-2 !px-5 !text-xs !tracking-[0.14em] shadow-md hover:-translate-y-0.5 transition-all"
           >
             Book Stay
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              className="w-4 h-4 stroke-current"
+              className="w-3.5 h-3.5 stroke-current"
               fill="none"
               strokeWidth="2.2"
               strokeLinecap="round"

@@ -7,6 +7,49 @@ import { experiences, instagramFeed, offers, site, telLink, waLink } from '../da
 
 import welcome from '../images/chennai/IMG (6).jpg';
 import home from '../images/home.png';
+import foodImg from '../images/food.png';
+import honeymoonImg from '../images/honeymoon.png';
+import weekendImg from '../images/weekend.png';
+
+const hotelAmenities = [
+  {
+    title: 'All-Day Dining',
+    desc: 'Authentic South Indian breakfasts, Chettinad specials, and fresh hill-grown coffee served daily.',
+  },
+  {
+    title: 'Bonfire & Lawn Evenings',
+    desc: 'Warm starlit campfire setups, acoustic music requests, and private family dinner arrangements.',
+  },
+  {
+    title: 'High-Speed Wi-Fi',
+    desc: 'Reliable fiber connectivity across suites and lounges — ideal for workations and executive stays.',
+  },
+  {
+    title: 'Travel & Trek Desk',
+    desc: 'Airport transfers, local sightseeing cabs, guided waterfall treks, and coffee-estate walks.',
+  },
+];
+
+const galleryHighlights = [
+  {
+    img: foodImg,
+    eyebrow: 'Culinary Craft',
+    title: 'Regional Flavours & Estate Coffee',
+    alt: 'Curated South Indian dining and breakfast spread at Le Royal Hospitality',
+  },
+  {
+    img: honeymoonImg,
+    eyebrow: 'Romantic Escapes',
+    title: 'Private Hilltop Moments',
+    alt: 'Romantic suite setup for couples at Le Royal Hospitality',
+  },
+  {
+    img: weekendImg,
+    eyebrow: 'Weekend Retreats',
+    title: 'Unwind Above the Clouds',
+    alt: 'Relaxing weekend getaway at Le Royal Hospitality',
+  },
+];
 
 export default function Home() {
   return (
@@ -270,6 +313,62 @@ export default function Home() {
           >
             Follow {site.instagramHandle}
           </a>
+        </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+        <SectionTitle
+          eyebrow="Guest Comforts"
+          title="Signature Amenities & Highlights"
+          sub="Every stay includes thoughtful touches designed for unhurried rest, family joy, and effortless travel."
+        />
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+          {hotelAmenities.map((item, i) => (
+            <div
+              key={item.title}
+              className="royal-card p-6 flex flex-col justify-between border-t-2 border-t-sky"
+            >
+              <div>
+                <span className="font-serif text-2xl font-semibold text-sky">
+                  0{i + 1}
+                </span>
+                <h3 className="text-xl font-semibold mt-2 text-brand">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-muted mt-2 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {galleryHighlights.map((item) => (
+            <figure
+              key={item.title}
+              className="royal-card overflow-hidden flex flex-col group"
+            >
+              <div className="overflow-hidden">
+                <img
+                  src={item.img}
+                  alt={item.alt}
+                  className="w-full h-60 object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption className="p-5 bg-white border-t border-sky/25">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-light">
+                  {item.eyebrow}
+                </p>
+                <p className="font-serif text-xl font-semibold text-brand mt-1">
+                  {item.title}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
