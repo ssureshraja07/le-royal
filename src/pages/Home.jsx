@@ -381,8 +381,12 @@ export default function Home() {
             Need help planning your stay?
           </h2>
           <p className="mt-3 text-muted">
-            <a href={telLink()} className="hover:text-brand underline underline-offset-4">
+            <a href={telLink(site.phone)} className="hover:text-brand underline underline-offset-4">
               {site.phone}
+            </a>{' '}
+            /{' '}
+            <a href={telLink(site.phone2)} className="hover:text-brand underline underline-offset-4">
+              {site.phone2}
             </a>{' '}
             ·{' '}
             <a href={`mailto:${site.email}`} className="hover:text-brand underline underline-offset-4">

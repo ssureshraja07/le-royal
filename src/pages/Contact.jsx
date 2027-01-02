@@ -40,8 +40,12 @@ export default function Contact() {
             <div className="space-y-2 text-sm">
               <p>
                 <span className="font-semibold text-brand">Phone:</span>{' '}
-                <a href={telLink()} className="hover:text-brand-light underline underline-offset-4">
+                <a href={telLink(site.phone)} className="hover:text-brand-light underline underline-offset-4">
                   {site.phone}
+                </a>
+                {' / '}
+                <a href={telLink(site.phone2)} className="hover:text-brand-light underline underline-offset-4">
+                  {site.phone2}
                 </a>
               </p>
               <p>
