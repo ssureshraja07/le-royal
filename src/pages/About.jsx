@@ -1,74 +1,97 @@
 import { Link } from 'react-router-dom';
-import Img from '../components/Img';
 import SectionTitle from '../components/SectionTitle';
 
 import about from '../images/about.png';
+import welcomeImg from '../images/chennai/IMG (6).jpg';
+import foodImg from '../images/food.png';
+import weekendImg from '../images/weekend.png';
+import honeymoonImg from '../images/honeymoon.png';
 
-const team = [
+const verticals = [
   {
-    name: 'Raghavendra Natarajan',
-    role: 'Managing Director',
-    bio: 'Leads group vision and heritage property stewardship across Tamil Nadu.',
-    img: 'team-1.jpg',
+    title: 'Hotels & Accommodation',
+    text: 'Providing comfortable, well-maintained and professionally managed accommodation for business and leisure travellers.',
+    img: welcomeImg,
+    alt: 'Hotels and accommodation at Le Royal Hospitality',
   },
   {
-    name: 'Meenakshi Sundaram',
-    role: 'General Manager',
-    bio: 'Oversees guest experience standards, culinary excellence, and concierge curation.',
-    img: 'team-2.svg',
+    title: 'Restaurants & Food and Beverage',
+    text: 'Offering diverse culinary experiences with quality ingredients, excellent food presentation and attentive service.',
+    img: foodImg,
+    alt: 'Dining and culinary experiences at Le Royal Hospitality',
   },
   {
-    name: 'Karthikeyan Velu',
-    role: 'Operations Head',
-    bio: 'Directs resort operations, sustainability practices, and seamless guest stays.',
-    img: 'team-3.svg',
+    title: 'Bar & Lounge Operations',
+    text: 'Creating welcoming social spaces with professional service, quality beverages and a premium ambience.',
+    img: honeymoonImg,
+    alt: 'Lounge ambience at Le Royal Hospitality',
+  },
+  {
+    title: 'Banquets & Events',
+    text: 'Delivering memorable experiences for weddings, corporate gatherings, celebrations, conferences and special occasions.',
+    img: weekendImg,
+    alt: 'Banquets and events at Le Royal Hospitality',
+  },
+  {
+    title: 'Wellness & Lifestyle',
+    text: 'Supporting relaxation and wellbeing through thoughtfully designed wellness and lifestyle experiences.',
+    img: about,
+    alt: 'Wellness and relaxation at Le Royal Hospitality',
   },
 ];
 
-const history = [
+const missionPoints = [
+  'To deliver outstanding hospitality with personalised guest care.',
+  'To maintain the highest standards of cleanliness, comfort and service.',
+  'To develop and manage hospitality properties with professional expertise.',
+  'To create memorable dining, accommodation and event experiences.',
+  'To build long-term relationships with guests, employees, business partners and stakeholders.',
+  'To continuously improve through technology, innovation and employee development.',
+];
+
+const coreValues = [
   {
-    year: '2016',
-    title: 'La Feliz Palacio Opens in Yercaud',
-    text: 'Founded our flagship hill retreat amidst fragrant coffee plantations in the Shevaroy Hills.',
+    title: 'Guest First',
+    text: 'Every guest matters. Every experience counts.',
   },
   {
-    year: '2020',
-    title: 'NTR Heritage Resort in Kolli Hills',
-    text: 'Expanded into the Eastern Ghats with handcrafted stone-and-timber mountain cottages.',
+    title: 'Excellence',
+    text: 'Delivering quality without compromise.',
   },
   {
-    year: '2026',
-    title: 'Expanding to Chennai',
-    text: 'Launching Le Royal Chennai to bring tranquil courtyard hospitality to Tamil Nadu’s capital.',
+    title: 'Integrity',
+    text: 'Building trust through honesty and transparency.',
+  },
+  {
+    title: 'Innovation',
+    text: 'Embracing new ideas and modern solutions.',
+  },
+  {
+    title: 'Teamwork',
+    text: 'Growing together through collaboration.',
+  },
+  {
+    title: 'Responsibility',
+    text: 'Growing responsibly and sustainably.',
   },
 ];
 
-const expertise = [
+const presence = [
   {
-    title: 'Authentic Regional Culinary Craft',
-    text: 'Locally sourced estate produce, traditional Tamil recipes, and refined multi-cuisine dining.',
+    place: 'Chennai',
+    desc: 'Urban hospitality, accommodation, dining and events.',
+    slug: '/destinations/chennai',
   },
   {
-    title: 'Curated Nature & Heritage Trails',
-    text: 'Private estate walks, waterfall excursions, and temple heritage tours led by local guides.',
+    place: 'Yercaud',
+    desc: 'Leisure and destination hospitality.',
+    slug: '/destinations/yercaud',
   },
   {
-    title: 'Sustainable Hill Stewardship',
-    text: 'Low-impact architecture, rainwater harvesting, and shade-tree conservation across our hills.',
+    place: 'Kolli Hills',
+    desc: 'Nature-oriented hospitality and guest experiences.',
+    slug: '/destinations/kolli-hills',
   },
-  {
-    title: 'Intimate Retreats & Gatherings',
-    text: 'Tailored arrangements for family milestones, boutique weddings, and executive offsites.',
-  },
-];
-
-const why = [
-  'Warm, personal service rooted in South Indian hospitality traditions',
-  'Handpicked scenic locations across Yercaud, Kolli Hills, and Chennai',
-  'Spacious, thoughtfully appointed suites crafted for quiet rest',
-  'Guided local sightseeing, estate walks, and cultural experiences',
-  'Direct reservations assistance with rapid phone & WhatsApp support',
-  'Over a decade of dedicated regional hospitality leadership',
 ];
 
 export default function About() {
@@ -77,140 +100,231 @@ export default function About() {
       <section className="relative h-80 sm:h-96 flex items-center justify-center">
         <img
           src={about}
-          alt="Misty mountain balcony view at Le Royal Hospitality"
+          alt="Le Royal Hospitality"
           className="absolute inset-0 w-full h-full object-cover"
           fetchPriority="high"
           decoding="sync"
         />
         <div className="relative z-10 text-center px-4">
-          <div className="bg-white/92 backdrop-blur-md px-8 py-6 rounded-md shadow-xl border border-cream">
+          <div className="bg-white/92 backdrop-blur-md px-8 py-6 rounded-3xl shadow-xl border border-cream max-w-2xl mx-auto">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-light mb-2">
-              Our Story &amp; Philosophy
+              Le Royal Hospitality
             </p>
             <h1 className="text-brand text-4xl sm:text-5xl font-semibold">About Us</h1>
+            <p className="text-sm sm:text-base text-muted mt-2">
+              Redefining Hospitality Through Excellence, Comfort &amp; Care
+            </p>
           </div>
         </div>
       </section>
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
         <div>
-          <SectionTitle center={false} eyebrow="Who We Are" title="Stewards of Refined Stays" />
+          <SectionTitle
+            center={false}
+            eyebrow="Who We Are"
+            title="Le Royal Hospitality"
+          />
           <p className="text-muted leading-relaxed">
-            Le Royal Hospitality was created with a singular purpose: to offer unhurried sanctuaries in Tamil Nadu’s most memorable landscapes. Whether nestled in misty coffee estates or situated in a peaceful urban courtyard, every stay is shaped around warmth, comfort, and authentic local character.
+            Le Royal Hospitality is a growing hospitality management and hotel operations company committed to delivering exceptional guest experiences through quality accommodation, personalised service, culinary excellence and professional hospitality management.
           </p>
           <p className="text-muted leading-relaxed mt-4">
-            We believe true luxury is felt in unscripted attentiveness — fresh filter coffee on a quiet veranda, spotless handcrafted rooms, and journeys guided by people who deeply know their region.
+            With a vision to redefine the hospitality experience, we focus on creating welcoming environments where every guest feels valued, comfortable and cared for. Our approach combines modern hospitality standards, operational efficiency and a strong commitment to customer satisfaction.
+          </p>
+          <p className="text-muted leading-relaxed mt-4">
+            We believe hospitality is not just about providing accommodation; it is about creating memorable experiences through genuine care, attention to detail and consistent service excellence.
           </p>
         </div>
-        <Img
-          name="veranda-lounge.jpg"
-          alt="Heritage veranda lounge and guest reception at Le Royal Hospitality"
-          className="w-full h-80 rounded-md shadow-xl"
-        />
+        <div className="overflow-hidden rounded-2xl shadow-xl border border-periwinkle/35">
+          <img
+            src={welcomeImg}
+            alt="Welcoming interior at Le Royal Hospitality"
+            className="w-full h-80 sm:h-96 object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </section>
 
       <section className="bg-cream/45 py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8">
-          <article className="bg-white p-8 rounded-md shadow-md border-t-4 border-brand-light">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
-              Looking Forward
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+          <SectionTitle
+            eyebrow="Our Journey"
+            title="Our Story"
+          />
+          <div className="space-y-4 text-muted leading-relaxed max-w-3xl mx-auto text-base sm:text-lg">
+            <p>
+              Le Royal Hospitality was established with a clear vision of building a trusted hospitality brand that brings together quality, comfort, innovation and service excellence.
             </p>
-            <h2 className="text-3xl font-semibold mt-1 mb-3">Our Vision</h2>
-            <p className="text-muted leading-relaxed">
-              To be Tamil Nadu’s most trusted boutique hospitality collection — celebrated for preserving local architectural heritage, nurturing mountain ecosystems, and delivering unforgettable personal warmth.
+            <p>
+              Our journey is driven by a passion for hospitality and a commitment to developing professionally managed properties that meet the evolving expectations of today&apos;s travellers, business guests and leisure customers.
             </p>
-          </article>
-          <article className="bg-white p-8 rounded-md shadow-md border-t-4 border-brand">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
-              Daily Promise
+            <p>
+              Through strategic management, dedicated teams and continuous improvement, we aim to establish a strong presence in the hospitality industry while maintaining our core values of integrity, quality and guest satisfaction.
             </p>
-            <h2 className="text-3xl font-semibold mt-1 mb-3">Our Mission</h2>
-            <p className="text-muted leading-relaxed">
-              To welcome every guest like family through spotless sanctuaries, thoughtful culinary experiences, transparent service, and curated connections to the hills, heritage, and culture surrounding each property.
-            </p>
-          </article>
+          </div>
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-20">
-        <SectionTitle eyebrow="Milestones" title="Our History" />
-        <div className="space-y-8">
-          {history.map((item) => (
-            <div
-              key={item.year}
-              className="flex flex-col sm:flex-row gap-4 sm:gap-8 border-l-2 border-periwinkle pl-6"
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+        <SectionTitle
+          eyebrow="What We Do"
+          title="Our Business Verticals"
+          sub="Comprehensive hospitality operations designed to deliver comfort, flavour, and memorable moments."
+        />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          {verticals.map((v) => (
+            <article
+              key={v.title}
+              className="royal-card overflow-hidden flex flex-col group"
             >
-              <span className="font-serif text-brand-light text-3xl font-semibold shrink-0 sm:w-20">
-                {item.year}
-              </span>
-              <div>
-                <h3 className="text-xl font-semibold">{item.title}</h3>
-                <p className="text-muted mt-1 leading-relaxed">{item.text}</p>
+              <div className="overflow-hidden">
+                <img
+                  src={v.img}
+                  alt={v.alt}
+                  className="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-            </div>
+              <div className="p-6 flex-1 flex flex-col">
+                <h3 className="text-2xl font-semibold text-brand">{v.title}</h3>
+                <p className="text-sm text-muted mt-2 leading-relaxed flex-1">
+                  {v.text}
+                </p>
+              </div>
+            </article>
           ))}
         </div>
       </section>
 
       <section className="bg-cream/45 py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <SectionTitle
-            eyebrow="Leadership"
-            title="Management Team"
-            sub="Experienced hospitality professionals dedicated to making every visit effortless."
-          />
-          <div className="grid sm:grid-cols-3 gap-8 text-center">
-            {team.map((member) => (
-              <article key={member.name} className="royal-card p-6">
-                <Img
-                  name={member.img}
-                  alt={`${member.name}, ${member.role}`}
-                  className="w-44 h-44 rounded-full mx-auto ring-2 ring-periwinkle/50"
-                />
-                <h3 className="text-2xl font-semibold mt-5">{member.name}</h3>
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-light mt-1">
-                  {member.role}
-                </p>
-                <p className="text-sm text-muted mt-3 leading-relaxed">{member.bio}</p>
-              </article>
-            ))}
-          </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8">
+          <article className="bg-white p-8 rounded-2xl shadow-md border-t-4 border-sky">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
+              Looking Forward
+            </p>
+            <h2 className="text-3xl font-semibold mt-1 mb-4">Our Vision</h2>
+            <p className="text-muted leading-relaxed text-base">
+              To become a recognised and trusted hospitality brand known for exceptional guest experiences, operational excellence, innovation and sustainable business growth.
+            </p>
+          </article>
+
+          <article className="bg-white p-8 rounded-2xl shadow-md border-t-4 border-brand">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-light">
+              Daily Promise
+            </p>
+            <h2 className="text-3xl font-semibold mt-1 mb-4">Our Mission</h2>
+            <ul className="space-y-2.5 text-sm sm:text-base text-muted">
+              {missionPoints.map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <span className="text-sky font-bold mt-0.5">•</span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
       </section>
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
         <SectionTitle
-          eyebrow="Craft &amp; Care"
-          title="Hospitality Expertise"
-          sub="Decades of combined experience across estate resorts, culinary arts, and bespoke concierge service."
+          eyebrow="What Guides Us"
+          title="Our Core Values"
         />
-        <div className="grid sm:grid-cols-2 gap-6 mb-16">
-          {expertise.map((item) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {coreValues.map((val, idx) => (
             <article
-              key={item.title}
-              className="bg-white p-6 rounded-md shadow-sm border border-periwinkle/30"
+              key={val.title}
+              className="royal-card p-6 border-t-2 border-t-sky"
             >
-              <h3 className="text-xl font-semibold">{item.title}</h3>
-              <p className="text-sm text-muted mt-2 leading-relaxed">{item.text}</p>
+              <span className="font-serif text-2xl font-semibold text-sky">
+                0{idx + 1}
+              </span>
+              <h3 className="text-2xl font-semibold text-brand mt-1">
+                {val.title}
+              </h3>
+              <p className="text-sm text-muted mt-2 leading-relaxed">
+                {val.text}
+              </p>
             </article>
           ))}
         </div>
+      </section>
 
+      <section className="bg-brand text-white py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+          <SectionTitle
+            eyebrow="People &amp; Culture"
+            title="Our Commitment to Excellence"
+            light
+          />
+          <p className="text-cream/90 leading-relaxed max-w-3xl mx-auto text-base sm:text-lg">
+            At Le Royal Hospitality, we understand that our people are our greatest strength. We invest in developing skilled professionals, strengthening operational processes and creating a culture that encourages accountability, teamwork and service excellence.
+          </p>
+          <p className="text-cream/90 leading-relaxed max-w-3xl mx-auto mt-4 text-base sm:text-lg">
+            From the first guest interaction to the final farewell, our focus remains on delivering a seamless and satisfying experience.
+          </p>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
         <SectionTitle
-          eyebrow="Guest Promise"
-          title="Why Choose Le Royal Hospitality"
-          sub="Our attention to detail shows in every stay."
+          eyebrow="Across Tamil Nadu"
+          title="Our Presence"
+          sub="Our hospitality operations and business presence extend across:"
         />
-        <ul className="grid sm:grid-cols-2 gap-4">
-          {why.map((w) => (
-            <li
-              key={w}
-              className="border-l-4 border-brand-light bg-white shadow-sm px-5 py-4 rounded-r text-sm text-ink"
+        <div className="grid md:grid-cols-3 gap-6">
+          {presence.map((item) => (
+            <article
+              key={item.place}
+              className="royal-card p-7 flex flex-col justify-between border-l-4 border-l-sky"
             >
-              {w}
-            </li>
+              <div>
+                <h3 className="text-2xl font-semibold text-brand">
+                  {item.place}
+                </h3>
+                <p className="text-sm text-muted mt-2 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+              <Link
+                to={item.slug}
+                className="text-xs font-semibold uppercase tracking-widest text-brand-light hover:text-brand mt-5 inline-flex items-center gap-1"
+              >
+                Explore {item.place} →
+              </Link>
+            </article>
           ))}
-        </ul>
+        </div>
+      </section>
+
+      <section className="bg-cream/45 py-20 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto bg-white p-8 sm:p-12 rounded-3xl shadow-lg border border-sky/30 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-light">
+            Leadership Note
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-semibold text-brand mt-2 mb-6">
+            A Message from Our Leadership
+          </h2>
+          <blockquote className="text-muted text-base sm:text-lg italic leading-relaxed space-y-4">
+            <p>
+              &ldquo;At Le Royal Hospitality, we believe that true hospitality goes beyond infrastructure and facilities. It is defined by the people, the service and the experiences we create.&rdquo;
+            </p>
+            <p>
+              &ldquo;Our commitment is to build a hospitality organisation where quality, professionalism and genuine guest care are at the heart of everything we do. With the dedication of our team and the trust of our guests and partners, we look forward to achieving greater milestones together.&rdquo;
+            </p>
+          </blockquote>
+          <div className="mt-8 pt-6 border-t border-cream">
+            <p className="font-serif text-2xl font-semibold text-brand">
+              Saravanan Rajasekar
+            </p>
+            <p className="text-xs uppercase tracking-[0.2em] text-brand-light font-semibold mt-1">
+              Corporate General Manager
+            </p>
+            <p className="text-sm text-muted mt-0.5">Le Royal Hospitality</p>
+          </div>
+        </div>
 
         <div className="text-center mt-12">
           <Link to="/destinations" className="btn">

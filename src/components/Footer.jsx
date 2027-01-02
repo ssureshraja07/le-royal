@@ -43,7 +43,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="!text-sky text-lg font-semibold mb-3">Reservations &amp; Desk</h3>
+          <h3 className="!text-sky text-lg font-semibold mb-3">Central Reservation /&amp; CRS</h3>
           <p className="text-sm text-cream/85 leading-relaxed">{site.address}</p>
           <p className="text-sm mt-3">
             <a className="hover:text-sky transition-colors" href={telLink()}>

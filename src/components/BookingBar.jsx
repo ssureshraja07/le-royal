@@ -128,7 +128,7 @@ export default function BookingBar({ defaultProperty }) {
         </div>
 
         <button type="submit" className="btn w-full min-h-12">
-          Check Availability
+          Book Now
         </button>
       </form>
     </section>
